@@ -73,7 +73,8 @@ def bsa_local_reference(data, t, start, stop, nsamples, window):
         a = a.transpose(1, 0, 2)
         g = np.einsum('kni,knj->kij', a, a)
         b = np.einsum('kni,n->ki', a, d)
-        sumh2 = np.einsum('ki,ki->k', b, np.linalg.solve(g, b[..., None])[..., 0])
+        sumh2 = np.einsum(
+            'ki,ki->k', b, np.linalg.solve(g, b[..., None])[..., 0])
         logst[r] = _logst(sumh2, np.sum(d * d), len(d))
     return _finish(logst, omega, start, stop)
 

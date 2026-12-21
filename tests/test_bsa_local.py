@@ -3,7 +3,8 @@ import os
 import numpy as np
 from emg.utils.bsa_local import bsa_local, bsa_local_reference
 
-FIX = os.path.join(os.path.dirname(__file__), 'data', 'bsa_local_r_fixture.npz')
+FIX = os.path.join(os.path.dirname(__file__),
+                   'data', 'bsa_local_r_fixture.npz')
 
 
 def test_matches_r_fixture():
@@ -12,7 +13,8 @@ def test_matches_r_fixture():
         p, omega = fn(f['x'], f['t'], 0.1, 1, 20, 300)
         assert p.shape == f['p'].shape
         np.testing.assert_allclose(omega, f['omega'], rtol=1e-12)
-        np.testing.assert_allclose(p, f['p'], rtol=1e-6, atol=1e-8 * f['p'].max())
+        np.testing.assert_allclose(
+            p, f['p'], rtol=1e-6, atol=1e-8 * f['p'].max())
 
 
 def test_fast_matches_reference_short_window():
